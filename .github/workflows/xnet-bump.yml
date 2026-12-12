@@ -25,6 +25,7 @@ jobs:
           git config --global --add safe.directory "$PWD"
           git diff --stat
           git diff go.mod
+          git -c user.name=scratch -c user.email=scratch@example.invalid commit -q -am 'bump x/net'
       - name: upstream CI test target
         run: make GO_ONLY=1 SKIP_GOLANGCI_LINT=1
       - name: govulncheck after the bump
